@@ -1,0 +1,14 @@
+// ============================================================================
+// MOVIE SECTIONS
+// ============================================================================
+
+#popular {
+  background-color: $color-bg-popular;
+  padding: $spacing-md $spacing-md $spacing-3xl $spacing-md;
+  box-sizing: border-box;
+}
+
+#coming-soon {
+  background-color: $color-bg-coming-soon;
+  padding: $spacing-md $spacing-md $spacing-xl $spacing-md;
+}

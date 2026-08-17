@@ -1,0 +1,56 @@
+// ============================================================================
+// MOVIE HELPER SITE - MAIN STYLESHEET
+// ============================================================================
+
+// ============================================================================
+// ABSTRACTS - VARIABLES, MIXINS, FUNCTIONS
+// ============================================================================
+
+@import "abstracts/variables";
+@import "abstracts/mixins";
+@import "abstracts/animations";
+
+// ============================================================================
+// BASE STYLES
+// ============================================================================
+
+@import "base/reset";
+@import "base/base";
+@import "base/responsive";
+@import "base/accessibility";
+
+// ============================================================================
+// LAYOUT COMPONENTS
+// ============================================================================
+
+@import "layout/header";
+@import "layout/footer";
+
+// ============================================================================
+// PAGE STYLES
+// ============================================================================
+
+@import "pages/hero";
+@import "pages/explore";
+@import "pages/movie-sections";
+@import "pages/search";
+@import "pages/about";
+
+// ============================================================================
+// COMPONENT STYLES
+// ============================================================================
+
+@import "components/movie-card";
+@import "components/search-box";
+@import "components/modal";
+@import "components/floating-ai-bot";
+@import "components/chat-room";
+@import "components/tmdb-movie";
+@import "components/watchlist";
+@import "components/line-login";
+
+// ============================================================================
+// UTILITIES & HELPERS
+// ============================================================================
+
+// Additional utility classes can be added here if needed
