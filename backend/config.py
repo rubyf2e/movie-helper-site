@@ -1,5 +1,6 @@
 import os
 import configparser
+from urllib.parse import urlparse
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -20,6 +21,36 @@ def get_url_with_protocol(base_url, ssl_enabled=None):
     if base_url.startswith('http://') or base_url.startswith('https://'):
         base_url = base_url.split('://', 1)[1]
     return f"{protocol}://{base_url}"
+
+
+def normalize_origin(url, ssl_enabled=None):
+    """只保留 CORS 需要的 origin（scheme + host + port），忽略 path。"""
+    normalized_url = get_url_with_protocol(url, ssl_enabled)
+    parsed = urlparse(normalized_url)
+
+    if not parsed.scheme or not parsed.netloc:
+        return normalized_url.rstrip('/')
+
+    return f"{parsed.scheme}://{parsed.netloc}"
+
+
+def get_default_dev_origins(ssl_enabled=None):
+    """補齊本機常見的 Next/React 開發來源。"""
+    protocol = get_protocol(ssl_enabled)
+    return [
+        f"{protocol}://localhost:3000",
+        f"{protocol}://localhost:3001",
+        f"{protocol}://127.0.0.1:3000",
+        f"{protocol}://127.0.0.1:3001",
+    ]
+
+
+def unique_origins(origins):
+    deduped = []
+    for origin in origins:
+        if origin and origin not in deduped:
+            deduped.append(origin)
+    return deduped
         
 class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
@@ -39,8 +70,12 @@ class Config:
     # 動態設定前端 URL（根據 SSL_ENABLED）
     FRONTEND_URL = get_url_with_protocol(config_ini['URL']['FRONTEND_URL'].replace('http://', '').replace('https://', ''))
     PRODUCTION_FRONTEND_URL = get_url_with_protocol(config_ini['URL']['PRODUCTION_FRONTEND_URL'].replace('http://', '').replace('https://', ''))
-    
-    CORS_ALLOWED_ORIGINS = [FRONTEND_URL, PRODUCTION_FRONTEND_URL]
+
+    CORS_ALLOWED_ORIGINS = unique_origins([
+        normalize_origin(FRONTEND_URL),
+        normalize_origin(PRODUCTION_FRONTEND_URL),
+        *get_default_dev_origins(),
+    ])
 
     LINE_BOT_CHANNEL_ACCESS_TOKEN = config_ini['LineBot']['CHANNEL_ACCESS_TOKEN']
     LINE_BOT_CHANNEL_SECRET = config_ini['LineBot']['CHANNEL_SECRET']
@@ -62,7 +97,8 @@ class Config:
     def get_cors_origins(cls):
         """取得完整的 CORS 允許來源列表"""
         base_origins = config_ini['CORS']['ALLOWED_ORIGINS'].split(',')
-        return [get_url_with_protocol(origin.strip()) for origin in base_origins]
+        normalized_origins = [normalize_origin(origin.strip()) for origin in base_origins]
+        return unique_origins(normalized_origins + get_default_dev_origins())
     
 
 

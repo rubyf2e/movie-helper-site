@@ -42,6 +42,23 @@ services:
     networks:
       - movie-helper-network
 
+  frontend-next:
+    build:
+      context: ./frontend-next
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:${PORT_MOVIE_HELPER_BACKEND}}
+    container_name: movie-helper-frontend-next
+    ports:
+      - "${PORT_MOVIE_HELPER_FRONTEND_NEXT:-3001}:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-http://localhost:${PORT_MOVIE_HELPER_BACKEND}}
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    networks:
+      - movie-helper-network
+
 networks:
   movie-helper-network:
     driver: bridge

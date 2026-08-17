@@ -1,5 +1,24 @@
 # 電影小幫手 Movie Helper
 
+## Next.js
+
+目前 Next 版已整理成分頁路由：
+
+- `/` 首頁
+- `/popular` 熱門電影
+- `/coming-soon` 即將上映
+- `/search` 電影搜尋
+- `/about` 關於頁
+
+### Docker 啟動 Next 版
+
+如果你想用 Docker 跑 Next.js 版本，專案已經多加一個 `frontend-next` 服務。
+
+1. 先確認後端與 Next 前端的依賴與映像可建立。
+2. 在專案根目錄執行 `docker compose up --build backend frontend-next`。
+3. 打開 `http://localhost:3001` 就是 Next.js 版本。
+4. Next 版會連到 `http://localhost:5000` 的 Flask API；如果你的後端不是跑在 5000，請調整 `NEXT_PUBLIC_API_BASE_URL`。
+
 ### 參考 canva 網址
 
 <https://rubyrubyruby.my.canva.site/dagqiedp8k8>
@@ -18,15 +37,12 @@
 <summary><strong> 🌱 2025.08.01 調整前後端程式</strong></summary>
 
 - **1️⃣ 加上 OpenAiService 後端程式**
-
   - 調整 OpenAiService 類別並整合服務
 
 - **2️⃣ 加上 Line 登入後端程式**
-
   - 調整 LineService 類別並整合 Line 登入服務
 
 - **2️⃣ 加上 電影預告片 前後端程式**
-
   - 調整 TMDBService 類別並整合前後端
 
 - **3️⃣ 調整版面**
@@ -44,12 +60,10 @@
 <summary><strong> 🌱 2025.07.17 調整電影待看清單</strong></summary>
 
 - **1️⃣ 電影待看清單新增電影搜尋功能**
-
   - 啟用 Copilot Agent 模式，請 Copilot 在電影待看清單新增電影搜尋功能。
   - Copilot 不但在恰當的地方加上電影搜尋按鈕，還加上很多細節，順便把整個區塊重新設計成暗色調，還幫忙加上背景動畫
 
 - **2️⃣ 調整電影待看清單顏色**
-
   - 因為比較喜歡原有的淡紫色調，所以請 Copilot 調回來。
   - 在 VS code 點擊 git tree 上該 commit 的程式碼檔案，並與原本的 css 檔和 JS 檔一同給予 Copilot 請它調整
   - 因為舊版的版面為簡單架構淡紫色調，新版的版面為複雜架構暗色調，請 Copilot 調整要詳述，要不然它就會順便改整體架構，又因為相對應的 Scss class 不同，所以需要分階段請 Copilot 處理。
@@ -67,19 +81,16 @@
     ```
 
 - **3️⃣ 將電影搜尋功能改成 AI 推薦電影功能**
-
   - 因為想要把電影搜尋功能改成 AI 推薦電影功能，請 Copilot 逕行修改並整合電影明細燈箱，並在電影待看清單呈現搜尋結果和新增到清單的功能 。
   - Copilot 不但改好了功能，還幫忙加上了提示框，前後端一起調整。
 
 - **4️⃣ 加上官方帳號的加入待看清單的 Line 通知**
-
   - 手動加上相關程式
   - 詢問 Copilot GitHub Pages 上的 React 無法連接 ngrok 後端 API 的問題之後，依照其建議調整前後端相關程式
   - 調整 GitHub Action 的參數和 deploy-frontend.yml
   - 測試 lint bot 是否正常接受到訊息
 
 - **5️⃣ AI 推薦電影功能抽出來寫成 Service**
-
   - 啟用 Copilot Agent 模式，請 Copilot 將選取的區塊改寫成 service。
   - Copilot 幫忙寫 AIMovieService，並改寫相關程式
   - 請 Copilot 將 AIMovieService 和 LOCAL_STORAGE_KEY 寫成全域變數方便管理
@@ -87,7 +98,6 @@
   - 逐一檢視各檔引入 constants.js 參數和調整架構
 
 - **5️⃣ 加上 Line 登入按鈕**
-
   - 將 Line Login 的相關 Secrets 寫在 .env 裡
   - 啟用 Copilot Agent 模式，直接請 Copilot 把 LINE Login v2.1 整合到這個專案，Line 登入按鈕放在指定位置，只撰寫前端的部分
   - Copilot 直接寫完前端和 css，前端還寫成 lineAuthService
@@ -98,13 +108,11 @@
 <summary><strong> 🌱 2025.07.10 將 TMDB API 串接從 React 轉移到 Flask</strong></summary>
 
 - **1️⃣ 跟 Copilot 討論 Flask 與 React 專案部署策略**
-
   - Copilot 建議兩種常見方案：
     - **方案一：前後端分離部署（推薦）**
     - **方案二：單一倉庫統一部署**
 
 - **2️⃣ 前後端分離部署至 github action**
-
   - 啟用 Copilot Agent 模式，請 Copilot 依「前後端分離部署」方式協助專案整合與部署腳本設計。
   - Copilot 將 React 程式搬家到 frontend，並新增 backend 安裝 Flask，還自己主動幫我寫 TMDB API 串接的程式，並改寫.github/workflows/deploy.yml，主動寫了 DEVELOPMENT.md 和 package.json 方便整合測試部署
   - 請 Copilot 將現有的 Flask API 進行整合，移除 React 相關程式
@@ -122,7 +130,6 @@
   - 啟用 Copilot Agent 模式，複製 Gemini Canvas 程式碼給 Copilot，請 Copilot 把功能整合在一起
   - Copilot 自己找地方美美的把元件放上去了，連背景都符合網站風格調性的漸層色，還刻成 React 和 Scss 元件，舉一反三的幫我把待看清單放進 Header 裡
 - **3️⃣ 置換電影小幫手圖示**
-
   - 先用 Figma 編輯 Lottielab 套件置入的機器人元件
   - 把不要的圖層刪掉，下載 png 檔，只剩下機器人的頭和軀幹，目標是只留頭
   - 發現各大 AI 無法協助把機器人的軀幹拿掉，手動用圖片編輯器用智慧套索把機器人的軀幹拿掉
@@ -140,7 +147,6 @@
   <summary><strong> 🌱 2025.07.09 整合 Gemini 專案企劃書雛形程式</strong></summary>
 
 - **1️⃣ 使用 Gemini Canvas 生成系統雛形**
-
   - [**生出各種 prompt**]  
     跟 Gemini 和 ChatGPT 互相討論怎麼寫 prompt 才可以請另一位 AI 模型助理乖乖做事
   - [**專案章程文件**]  
@@ -161,13 +167,11 @@
     用 prompt 請 Gemini 擔任前端工程師，提供階段性規劃與待辦任務清單、專案企劃書和規格給 Gemini 做網頁版互動系統雛形網站
 
 - **2️⃣ 使用 napkin AI 生成 AI 專案管理流程圖**
-
   - **將前一步驟的資料貼到 napkin AI 生成流程圖**  
     <img src="doc/images/napkin_1.svg" alt="napkin 生成流程圖" width="500px">
     <img src="doc/images/napkin_2.svg" alt="napkin 生成流程圖" width="500px">
 
 - **3️⃣ 將雛形網站產生的 JS 和功能與目前的專案整合**
-
   - 啟用 Copilot Agent 模式，複製 Gemini Canvas 程式碼的局部 JS 程式碼區塊，請 Copilot 把功能整合在一起，整合 TMDB API
   - 調整 .env 和 Code review
   - 將功能重複的組件一起給 Copilot，請 Copilot 整合，刪除不需要的組件
@@ -176,13 +180,11 @@
   - 檢視頁面並請 Copilot 將部分區塊回復原本的樣式，並手動細調
 
 - **4️⃣ 調整 github action 流程參數**
-
   - 請 Copilot 修改 .github/workflows/deploy.yml
   - 在 Environments / Configure github-pages 新增 Environment secrets 和 Environment variables
   - 檢視正式站頁面是否有載入參數，並在 /actions/runs 頁面按 Re-run all jobs 重新測試
 
 - **5️⃣ Css 元件化**
-
   - 請 Copilot 重新整理 style.scss，將硬編碼顏色都整理成 VARIABLES、優化 mixin 使用、優化變數命名、建立主題色彩系統
   - 請 Copilot 將 style.scss 元件化
   - 檢查 UI/功能一致性。
@@ -199,7 +201,6 @@
 <summary><strong> 🌱 2025.07.08 專案導入 ENV、Scss、AI客服介面 完成</strong></summary>
 
 - **1️⃣ 新增 ENV 請 Copilot 改寫程式**
-
   - 新增環境配置的 .env
   - 請 Copilot 依照 .env 的參數去改寫相關檔案
   - 校對檔案是否有符合預期，確保環境變數在所有組件中正確使用
@@ -208,7 +209,6 @@
   - 更新上線
 
 - **2️⃣ 將 CSS 轉換 SCSS**
-
   - 將 style.css 和 style.scss 丟給 Copilot 請他改寫
   - 將原本的引用改寫
   - 檢查 UI/功能一致性。
@@ -218,13 +218,11 @@
   - 更新 git 後重新檢視正式站頁面，確保整體一致性與功能穩定。
 
 - **3️⃣ 調整版面**
-
   - 微調版面，發現還是直接改比較快
   - 手動加上各 section 背景
   - 請 Copilot 幫忙將選擇區塊加上淡出動畫並請它將動畫調快一點
 
 - **4️⃣ 生成可愛用圖**
-
   - 登入 https://iconscout.com/ai/illustration-generator
   - 使用 Copilot 幫忙寫 prompt，使用 3D Illustration Generator，AI 生圖
 
@@ -253,57 +251,46 @@
 <summary><strong>🌱 2025.07.07 靜態頁轉 React 完成</strong></summary>
 
 - **1️⃣ 初始化與轉換開始**
-
   - 使用 VS Code + GitHub Copilot Chat。
   - 指示 Copilot 將整個靜態頁專案改寫成 React。
   - 執行 `npm init react-app movie-helper-site`，手動整合檔案。
   - 發現 Copilot 有漏檔現象，工程師需主動監工，確保頁面完整。
 
 - **2️⃣ 啟用 Copilot Agent 模式**
-
   - 將資料夾與檔案給 Copilot，請它幫忙比對轉換前後的效果。
   - Copilot 重新調整程式轉換前後呈現的效果一致。
   - 檢查 UI/功能一致性。
 
 - **3️⃣ 修正手機版漢堡選單**
-
   - 發現手機版的漢堡有問題，與 Copilot 經過 3 次請求後處理完成。
   - 發現 VScode 問題功能有顯示問題，點選後再問 Copilot，Copilot 協助修正。
 
 - **4️⃣ 修復 VS Code 問題功能顯示錯誤**
-
   - 發現點選問題功能異常，再次請 Copilot 協助修正。
 
 - **5️⃣ 撰寫測試**
-
   - 請 Copilot 幫忙補齊測試，產出內容相當完整。
   - 請 Copilot 移除了有多重元素匹配問題的測試用例，確保所有測試通過
 
 - **6️⃣ 補回原本的錨點功能**
-
   - 原靜態頁有錨點，Copilot 漏掉了。
   - 請 Copilot 協助補齊，Copilot 還自動加入 smooth scroll 動畫效果。
 
 - **7️⃣ 元件化 App.js 區塊**
-
   - 將在 App.js 過長的 HTML 區塊選取，請 Copilot 轉為 React Component。
   - Copilot 自動建立新檔案與引用，並補上測試。
 
 - **8️⃣ SVG 抽離**
-
   - 請 Copilot 將散落各檔案的 SVG 抽出成 Icons.js 模組。
   - Copilot 自動更新所有引用與補測試。
 
 - **9️⃣ 優化 index.html 與 meta 標籤**
-
   - 修改 index.html，請 Copilot 幫忙校稿與補上 SEO 相關 meta 資訊。
 
 - **🔟 最終檢查**
-
   - 重新檢視所有檔案，確保整體一致性與功能穩定。
 
 - **1️⃣1️⃣ 更新專案結構與文件**
-
   - 請 Copilot 幫忙產生專案結構
   - Copilot 主動協助修改了 `README.md`，從功能標題以下內容主動更新。
   - 請 Copilot 幫忙改寫本地部署方式
@@ -311,7 +298,6 @@
   - Copilot 直接進行測試並在 Vscode 開啟瀏覽器顯示正常
 
 - **1️⃣2️⃣ GitHub Pages 部署**
-
   - 請 Copilot 協助更新 package.json 和 package-lock.json，新增 gh-pages 依賴
   - 請 Copilot 幫忙生成 .github/workflows/deploy.yml
   - GitHub Pages 設定 Deploy from a branch 改為 GitHub Actions
