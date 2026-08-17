@@ -26,7 +26,7 @@ export class ChatAPI {
     chatModel = "gemini",
     onChunk,
     onComplete,
-    onError
+    onError,
   ) {
     try {
       const apiBaseUrl = APP_CONFIG.API_BASE_URL;

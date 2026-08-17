@@ -1,3 +1,4 @@
+"use client";
 import React, {
   useState,
   useEffect,
@@ -5,6 +6,9 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from "react";
+import { APP_CONFIG } from "../services/constants";
+
+const PUBLIC_URL = APP_CONFIG.PUBLIC_URL;
 
 const FloatingAIBot = forwardRef((props, ref) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -76,7 +80,7 @@ const FloatingAIBot = forwardRef((props, ref) => {
           {lottieLoaded ? (
             <lottie-player
               ref={lottieRef}
-              src={`${process.env.PUBLIC_URL || ""}/images/AI_bot.json`}
+              src={`${PUBLIC_URL}/images/AI_bot.json`}
               background="transparent"
               speed="1"
               style={{ width: "200px", height: "200px" }}
@@ -108,9 +112,7 @@ const FloatingAIBot = forwardRef((props, ref) => {
                 <div className="chat-options">
                   <a href="https://line.me/R/ti/p/%40122zvykv">
                     <img
-                      src={`${
-                        process.env.PUBLIC_URL || ""
-                      }/images/line_qrcode.png`}
+                      src={`${PUBLIC_URL}/images/line_qrcode.png`}
                       alt="qrcode"
                     />
                   </a>

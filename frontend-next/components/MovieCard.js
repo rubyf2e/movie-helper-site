@@ -1,7 +1,8 @@
+"use client";
 import React, { useState } from "react";
 import MovieGenres from "./MovieGenres";
 import { StarIcon } from "./Icons";
-import { MovieAPI } from "../services/movieAPI";
+import { MovieAPI } from "../services/movieApi";
 import { lineAuthService } from "../services/globalServices";
 
 function MovieCard({ movie, video, onClick, upcoming, index }) {
@@ -29,7 +30,7 @@ function MovieCard({ movie, video, onClick, upcoming, index }) {
 
       const result = await lineAuthService.sendMovieReminderToLine(
         movie,
-        reminderDate.toISOString()
+        reminderDate.toISOString(),
       );
 
       if (result.success) {
@@ -69,7 +70,7 @@ function MovieCard({ movie, video, onClick, upcoming, index }) {
       stars.push(
         <span className={`star ${starType}`} key={i}>
           <StarIcon type={starType} className={`h-5 w-5 ${starType}`} />
-        </span>
+        </span>,
       );
     }
 
@@ -109,8 +110,8 @@ function MovieCard({ movie, video, onClick, upcoming, index }) {
               {isSettingReminder
                 ? "設定中..."
                 : reminderSet
-                ? "✓ 已設提醒"
-                : "設定提醒"}
+                  ? "✓ 已設提醒"
+                  : "設定提醒"}
             </button>
             <span className="expect">
               期待度：<span className="stars">{stars}</span>

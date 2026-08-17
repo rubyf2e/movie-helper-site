@@ -1,5 +1,6 @@
+"use client";
 import React from "react";
-import { MovieAPI } from "../services/movieAPI";
+import { MovieAPI } from "../services/movieApi";
 
 function TMDBMovieCard({ movie, onClick }) {
   const { title, poster_path, vote_average, id } = movie;

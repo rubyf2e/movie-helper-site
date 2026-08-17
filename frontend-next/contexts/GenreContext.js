@@ -1,5 +1,7 @@
+"use client";
+
 import React, { createContext, useState, useEffect, useContext } from "react";
-import { MovieAPI } from "../services/movieAPI";
+import { MovieAPI } from "../services/movieApi";
 
 const GenreContext = createContext([]);
 

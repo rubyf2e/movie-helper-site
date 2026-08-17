@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import MovieSearchForm from "./MovieSearchForm";
 import {
@@ -85,7 +86,7 @@ const Watchlist = ({ botRef }) => {
         showMessage("發送失敗：" + response.message, NOTIFICATION_TYPES.ERROR);
       }
     },
-    [showMessage]
+    [showMessage],
   );
 
   const saveMovies = useCallback(
@@ -110,7 +111,7 @@ const Watchlist = ({ botRef }) => {
         setLoading(false);
       }
     },
-    [showMessage, handleSendToLine, LOCAL_STORAGE_KEY]
+    [showMessage, handleSendToLine, LOCAL_STORAGE_KEY],
   );
 
   const getMovieTitle = useCallback((movie) => {
@@ -130,7 +131,7 @@ const Watchlist = ({ botRef }) => {
         return existingTitle.toLowerCase() === newTitle.toLowerCase();
       });
     },
-    [movies, getMovieTitle]
+    [movies, getMovieTitle],
   );
 
   const handleAddMovie = useCallback(
@@ -169,7 +170,7 @@ const Watchlist = ({ botRef }) => {
       saveMovies(updatedMovies, [movieToAdd]);
       showMessage(`成功新增「${title}」！`, NOTIFICATION_TYPES.SUCCESS);
     },
-    [movies, isMovieExists, saveMovies, showMessage]
+    [movies, isMovieExists, saveMovies, showMessage],
   );
 
   const handleRemoveMovie = useCallback(
@@ -191,7 +192,7 @@ const Watchlist = ({ botRef }) => {
       saveMovies(updatedMovies, [removeMovies]);
       showMessage(`成功移除「${removeTitle}」！`, NOTIFICATION_TYPES.SUCCESS);
     },
-    [movies, getMovieTitle, saveMovies, showMessage]
+    [movies, getMovieTitle, saveMovies, showMessage],
   );
 
   const handleClearAll = useCallback(() => {
@@ -216,7 +217,7 @@ const Watchlist = ({ botRef }) => {
 
     const totalMovies = movies.length;
     const moviesWithRating = movies.filter(
-      (movie) => typeof movie === "object" && movie.vote_average
+      (movie) => typeof movie === "object" && movie.vote_average,
     ).length;
     const averageRating =
       movies.reduce((sum, movie) => {
@@ -352,7 +353,7 @@ const Watchlist = ({ botRef }) => {
                               {movieData.release_date && (
                                 <span className="watchlist__release-date">
                                   {new Date(
-                                    movieData.release_date
+                                    movieData.release_date,
                                   ).getFullYear()}
                                 </span>
                               )}
@@ -369,8 +370,8 @@ const Watchlist = ({ botRef }) => {
                                             index < Math.floor(starValue)
                                               ? "watchlist__star--filled"
                                               : index < starValue
-                                              ? "watchlist__star--half"
-                                              : "watchlist__star--empty"
+                                                ? "watchlist__star--half"
+                                                : "watchlist__star--empty"
                                           }`}
                                         >
                                           ⭐

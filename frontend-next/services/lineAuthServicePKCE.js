@@ -59,11 +59,11 @@ class LineAuthService {
       localStorage.setItem(LINE_CONFIG.STORAGE_KEYS.AUTH_NONCE, nonce);
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.CODE_VERIFIER,
-        codeVerifier
+        codeVerifier,
       );
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.CODE_CHALLENGE,
-        codeChallenge
+        codeChallenge,
       );
 
       const params = new URLSearchParams({
@@ -108,10 +108,10 @@ class LineAuthService {
     if (code && state) {
       try {
         const storedState = localStorage.getItem(
-          LINE_CONFIG.STORAGE_KEYS.AUTH_STATE
+          LINE_CONFIG.STORAGE_KEYS.AUTH_STATE,
         );
         const codeVerifier = localStorage.getItem(
-          LINE_CONFIG.STORAGE_KEYS.CODE_VERIFIER
+          LINE_CONFIG.STORAGE_KEYS.CODE_VERIFIER,
         );
 
         if (storedState && codeVerifier && state === storedState) {
@@ -120,7 +120,7 @@ class LineAuthService {
             window.history.replaceState(
               {},
               document.title,
-              window.location.pathname
+              window.location.pathname,
             );
             return result;
           }
@@ -132,7 +132,7 @@ class LineAuthService {
             window.history.replaceState(
               {},
               document.title,
-              window.location.pathname
+              window.location.pathname,
             );
             return result;
           }
@@ -166,7 +166,7 @@ class LineAuthService {
     try {
       // 驗證 state 參數
       const storedState = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.AUTH_STATE
+        LINE_CONFIG.STORAGE_KEYS.AUTH_STATE,
       );
       if (state !== storedState) {
         return {
@@ -177,7 +177,7 @@ class LineAuthService {
 
       // 獲取儲存的 code verifier
       const codeVerifier = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.CODE_VERIFIER
+        LINE_CONFIG.STORAGE_KEYS.CODE_VERIFIER,
       );
       if (!codeVerifier) {
         return {
@@ -206,7 +206,7 @@ class LineAuthService {
             code_verifier: codeVerifier,
             redirect_uri: this.redirectUri,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -225,14 +225,14 @@ class LineAuthService {
         if (tokenData.access_token) {
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
-            tokenData.access_token
+            tokenData.access_token,
           );
         }
 
         if (tokenData.refresh_token) {
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
-            tokenData.refresh_token
+            tokenData.refresh_token,
           );
         }
 
@@ -240,18 +240,18 @@ class LineAuthService {
           const expiresAt = Date.now() + tokenData.expires_in * 1000;
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.EXPIRES_AT,
-            expiresAt.toString()
+            expiresAt.toString(),
           );
         }
 
         if (tokenData.profile) {
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.USER,
-            JSON.stringify(tokenData.profile)
+            JSON.stringify(tokenData.profile),
           );
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.PROFILE,
-            JSON.stringify(tokenData.profile)
+            JSON.stringify(tokenData.profile),
           );
         }
 
@@ -278,7 +278,7 @@ class LineAuthService {
     try {
       console.log(
         "Processing standard callback with code:",
-        code.substring(0, 10) + "..."
+        code.substring(0, 10) + "...",
       );
 
       // 向後端發送授權碼（使用 GET 請求調用 get_token_api）
@@ -297,7 +297,7 @@ class LineAuthService {
           headers: {
             "Content-Type": HTTP_HEADERS.CONTENT_TYPE_JSON,
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -314,13 +314,13 @@ class LineAuthService {
         // 儲存用戶資料和 tokens
         localStorage.setItem(
           LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
-          tokenData.access_token
+          tokenData.access_token,
         );
 
         if (tokenData.refresh_token) {
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
-            tokenData.refresh_token
+            tokenData.refresh_token,
           );
         }
 
@@ -328,18 +328,18 @@ class LineAuthService {
           const expiresAt = Date.now() + tokenData.expires_in * 1000;
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.EXPIRES_AT,
-            expiresAt.toString()
+            expiresAt.toString(),
           );
         }
 
         if (tokenData.profile) {
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.USER,
-            JSON.stringify(tokenData.profile)
+            JSON.stringify(tokenData.profile),
           );
           localStorage.setItem(
             LINE_CONFIG.STORAGE_KEYS.PROFILE,
-            JSON.stringify(tokenData.profile)
+            JSON.stringify(tokenData.profile),
           );
         }
 
@@ -367,30 +367,30 @@ class LineAuthService {
     if (profile) {
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.USER,
-        JSON.stringify(profile)
+        JSON.stringify(profile),
       );
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.PROFILE,
-        JSON.stringify(profile)
+        JSON.stringify(profile),
       );
     }
     if (tokenData.access_token) {
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
-        tokenData.access_token
+        tokenData.access_token,
       );
     }
     if (tokenData.refresh_token) {
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
-        tokenData.refresh_token
+        tokenData.refresh_token,
       );
     }
     if (tokenData.expires_in) {
       const expiresAt = Date.now() + tokenData.expires_in * 1000;
       localStorage.setItem(
         LINE_CONFIG.STORAGE_KEYS.EXPIRES_AT,
-        expiresAt.toString()
+        expiresAt.toString(),
       );
     }
   }
@@ -421,7 +421,7 @@ class LineAuthService {
   setStoredProfile(userData, idToken) {
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.PROFILE,
-      JSON.stringify(userData)
+      JSON.stringify(userData),
     );
     if (idToken) {
       localStorage.setItem(LINE_CONFIG.STORAGE_KEYS.ID_TOKEN, idToken);
@@ -432,7 +432,7 @@ class LineAuthService {
   setStoredBotProfile(userData) {
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.BOT_PROFILE,
-      JSON.stringify(userData)
+      JSON.stringify(userData),
     );
   }
 
@@ -440,7 +440,7 @@ class LineAuthService {
   getStoredBotProfile() {
     try {
       const userData = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.BOT_PROFILE
+        LINE_CONFIG.STORAGE_KEYS.BOT_PROFILE,
       );
       return userData ? JSON.parse(userData) : null;
     } catch (error) {
@@ -453,14 +453,16 @@ class LineAuthService {
   setStoredTokenProfile(userData) {
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.TOKEN_PROFILE,
-      JSON.stringify(userData)
+      JSON.stringify(userData),
     );
   }
 
   // 獲取 Token Profile
   getStoredTokenProfile() {
     try {
-      const userData = localStorage.getItem(LINE_CONFIG.STORAGE_KEYS.TOKEN_PROFILE);
+      const userData = localStorage.getItem(
+        LINE_CONFIG.STORAGE_KEYS.TOKEN_PROFILE,
+      );
       return userData ? JSON.parse(userData) : null;
     } catch (error) {
       console.error("無法獲取 Token Profile:", error);
@@ -476,7 +478,7 @@ class LineAuthService {
 
   getStoredUserAccessToken() {
     const accessToken = localStorage.getItem(
-      LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN
+      LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
     );
     return accessToken == null || accessToken === "undefined"
       ? null
@@ -564,7 +566,7 @@ class LineAuthService {
   async refreshAccessToken() {
     try {
       const refreshToken = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN
+        LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
       );
       if (!refreshToken) {
         throw new Error("No refresh token available");
@@ -580,7 +582,7 @@ class LineAuthService {
           body: JSON.stringify({
             refresh_token: refreshToken,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -642,7 +644,7 @@ class LineAuthService {
             movieList: movieList,
             line_login_channel_user_id: userId,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -717,7 +719,7 @@ class LineAuthService {
             line_login_channel_user_id: userId,
             isReminder: true,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -768,7 +770,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -831,7 +833,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -888,7 +890,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -942,7 +944,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -980,7 +982,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {

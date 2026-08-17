@@ -38,7 +38,7 @@ class LineAuthService {
       const tokenProfile = await this.getTokenProfile(
         idToken,
         nonce,
-        this.userdata.iss
+        this.userdata.iss,
       );
 
       if (!tokenProfile || tokenProfile.success === false) {
@@ -64,7 +64,7 @@ class LineAuthService {
           userId,
           state,
           userChannelId,
-          nonce
+          nonce,
         );
 
         if (!userTokenData || userTokenData.success === false) {
@@ -151,7 +151,7 @@ class LineAuthService {
     try {
       // 驗證 state 參數
       const storedState = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.AUTH_STATE
+        LINE_CONFIG.STORAGE_KEYS.AUTH_STATE,
       );
       if (state !== storedState) {
         return {
@@ -177,7 +177,7 @@ class LineAuthService {
             state,
             redirect_uri: this.redirectUrl,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -202,7 +202,7 @@ class LineAuthService {
   setStoredTokenProfile(userData) {
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.TOKEN_PROFILE,
-      JSON.stringify(userData)
+      JSON.stringify(userData),
     );
   }
 
@@ -214,7 +214,7 @@ class LineAuthService {
   setStoredProfile(userData, idToken) {
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.PROFILE,
-      JSON.stringify(userData)
+      JSON.stringify(userData),
     );
     localStorage.setItem(LINE_CONFIG.STORAGE_KEYS.ID_TOKEN, idToken);
   }
@@ -222,7 +222,7 @@ class LineAuthService {
   setStoredBotProfile(userData) {
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.BOT_PROFILE,
-      JSON.stringify(userData)
+      JSON.stringify(userData),
     );
   }
 
@@ -231,15 +231,15 @@ class LineAuthService {
     localStorage.setItem(LINE_CONFIG.STORAGE_KEYS.USER, JSON.stringify(user));
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
-      userData.message.access_token
+      userData.message.access_token,
     );
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
-      userData.message.refresh_token
+      userData.message.refresh_token,
     );
     localStorage.setItem(
       LINE_CONFIG.STORAGE_KEYS.EXPIRES_AT,
-      parseInt(userData.message.expires_in) + Date.now()
+      parseInt(userData.message.expires_in) + Date.now(),
     );
   }
 
@@ -258,7 +258,7 @@ class LineAuthService {
   getStoredBotProfile() {
     try {
       const userData = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.BOT_PROFILE
+        LINE_CONFIG.STORAGE_KEYS.BOT_PROFILE,
       );
 
       return userData ? JSON.parse(userData) : null;
@@ -276,7 +276,7 @@ class LineAuthService {
 
   getStoredUserAccessToken() {
     const accessToken = localStorage.getItem(
-      LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN
+      LINE_CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
     );
 
     return accessToken == null || accessToken === "undefined"
@@ -325,7 +325,7 @@ class LineAuthService {
   async refreshAccessToken() {
     try {
       const refreshToken = localStorage.getItem(
-        LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN
+        LINE_CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
       );
       if (!refreshToken) {
         throw new Error("No refresh token available");
@@ -341,7 +341,7 @@ class LineAuthService {
           body: JSON.stringify({
             refresh_token: refreshToken,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -427,7 +427,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -489,7 +489,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -546,7 +546,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -600,7 +600,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -638,7 +638,7 @@ class LineAuthService {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
             "Access-Control-Allow-Origin": "*",
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -690,7 +690,7 @@ class LineAuthService {
             movieList: movieList,
             line_login_channel_user_id: this.getStoredUser().userId,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -751,7 +751,7 @@ class LineAuthService {
             line_login_channel_user_id: this.getStoredUser().userId,
             isReminder: true,
           }),
-        }
+        },
       );
 
       if (!response.ok) {

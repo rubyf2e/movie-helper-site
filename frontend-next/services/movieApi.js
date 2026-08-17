@@ -1,15 +1,20 @@
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
+import { APP_CONFIG, HTTP_HEADERS } from "../utils/constants";
+
+const API_BASE_URL = APP_CONFIG.API_BASE_URL;
 
 export class MovieAPI {
   // 獲取基本 headers
   static getHeaders(customHeaders = {}) {
     const baseHeaders = {
-      "Content-Type": "application/json",
+      "Content-Type": HTTP_HEADERS.CONTENT_TYPE_JSON,
     };
 
     // 如果是 ngrok URL，添加跳過瀏覽器警告的 header
-    if (API_BASE_URL.includes("ngrok") || API_BASE_URL.includes("ngrok.io")) {
-      baseHeaders["ngrok-skip-browser-warning"] = "true";
+    if (
+      API_BASE_URL &&
+      (API_BASE_URL.includes("ngrok") || API_BASE_URL.includes("ngrok.io"))
+    ) {
+      baseHeaders[HTTP_HEADERS.NGROK_SKIP_WARNING] = "true";
       baseHeaders["Access-Control-Allow-Origin"] = "*";
     }
 
@@ -24,6 +29,7 @@ export class MovieAPI {
         method: options.method || "GET",
         headers: this.getHeaders(options.headers),
         mode: "cors",
+        cache: "no-store",
         ...options,
       });
 
@@ -58,7 +64,7 @@ export class MovieAPI {
     const typeParam =
       searchType !== "movie" ? `&type=${encodeURIComponent(searchType)}` : "";
     const response = await this.fetchFromAPI(
-      `/movies/search?q=${encodeURIComponent(query)}${typeParam}`
+      `/movies/search?q=${encodeURIComponent(query)}${typeParam}`,
     );
 
     if (searchType === "person") {
@@ -137,7 +143,7 @@ export class MovieAPI {
     try {
       // 嘗試使用後端 AI 推薦 API
       const response = await this.fetchFromAPI(
-        `/movies/recommend?keywords=${encodeURIComponent(keywords)}`
+        `/movies/recommend?keywords=${encodeURIComponent(keywords)}`,
       );
       return response.data;
     } catch (error) {
@@ -146,4 +152,21 @@ export class MovieAPI {
       return await this.searchMovies(keywords);
     }
   }
+}
+
+// 保留簡易函式相容於現有頁面（popular / coming-soon / search 頁）
+export async function getPopularMovies() {
+  return MovieAPI.getPopularMovies();
+}
+
+export async function getComingSoonMovies() {
+  return MovieAPI.getComingSoonMovies();
+}
+
+export async function searchMovies(query) {
+  return MovieAPI.searchMovies(query);
+}
+
+export function getApiBaseUrl() {
+  return API_BASE_URL;
 }

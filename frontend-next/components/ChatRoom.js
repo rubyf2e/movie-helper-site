@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useRef, useEffect } from "react";
 import { MovieIcon } from "./Icons";
 import { ChatAPI } from "../services/chatAPI";
@@ -59,11 +60,10 @@ const ChatRoom = () => {
 
   // 組件載入後聚焦輸入框
   useEffect(() => {
-    if (inputRef.current) {
-      setTimeout(() => {
-        inputRef.current.focus();
-      }, 500);
-    }
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 500);
+    return () => clearTimeout(timer);
   }, []);
 
   const formatTime = (timestamp) => {

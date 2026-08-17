@@ -1,4 +1,4 @@
-import { MovieAPI } from "./movieAPI";
+import { MovieAPI } from "./movieApi";
 import {
   APP_CONFIG,
   API_ENDPOINTS,
@@ -38,7 +38,7 @@ class AIMovieService {
             userInput: userInput.trim(),
             language: language,
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -77,7 +77,7 @@ class AIMovieService {
     keywords = !Array.isArray(keywords) ? [keywords] : keywords;
     // 並行查詢每個關鍵字
     const results = await Promise.all(
-      keywords.map((kw) => MovieAPI.searchMovies(kw))
+      keywords.map((kw) => MovieAPI.searchMovies(kw)),
     );
     // 合併所有結果為一個陣列
     const movies = results.flat();
@@ -154,7 +154,7 @@ class AIMovieService {
       // 檢查是否已存在
       const isDuplicate = existingMovies.some(
         (existingMovie) =>
-          existingMovie.id === movie.id || existingMovie.title === movie.title
+          existingMovie.id === movie.id || existingMovie.title === movie.title,
       );
 
       if (isDuplicate) {
@@ -205,7 +205,7 @@ class AIMovieService {
           headers: {
             [HTTP_HEADERS.NGROK_SKIP_WARNING]: "true",
           },
-        }
+        },
       );
 
       return response.ok;

@@ -1,5 +1,6 @@
+"use client";
 import React, { useState, useEffect } from "react";
-import { MovieAPI } from "../services/movieAPI";
+import { MovieAPI } from "../services/movieApi";
 import { useGenres } from "../contexts/GenreContext";
 import TMDBMovieCard from "./TMDBMovieCard";
 import MovieModal from "./MovieModal";
@@ -234,8 +235,8 @@ function SearchBox() {
                   {personInfo.known_for_department === "Acting"
                     ? "演員"
                     : personInfo.known_for_department === "Directing"
-                    ? "導演"
-                    : personInfo.known_for_department || "電影工作者"}
+                      ? "導演"
+                      : personInfo.known_for_department || "電影工作者"}
                 </p>
               </div>
             </div>

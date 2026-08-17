@@ -4,8 +4,28 @@ export const DEFAULT_STORAGE_KEY = "movieWatchlist";
 
 // SSL 配置函數
 const getProtocol = () => {
-  const sslEnabled = process.env.REACT_APP_SSL_ENABLED === "true";
+  const sslEnabled = process.env.NEXT_PUBLIC_SSL_ENABLED === "true";
   return sslEnabled ? "https" : "http";
+};
+
+const normalizeApiBaseUrl = (url) => {
+  if (!url) return url;
+
+  const trimmedUrl = url.endsWith("/") ? url.slice(0, -1) : url;
+
+  try {
+    const parsedUrl = new URL(trimmedUrl);
+    const pathname = parsedUrl.pathname.replace(/\/+$/, "");
+
+    if (!pathname || pathname === "") {
+      parsedUrl.pathname = "/api";
+      return parsedUrl.toString().replace(/\/$/, "");
+    }
+
+    return parsedUrl.toString().replace(/\/$/, "");
+  } catch {
+    return trimmedUrl.endsWith("/api") ? trimmedUrl : `${trimmedUrl}/api`;
+  }
 };
 
 export const convertUrlProtocol = (url) => {
@@ -21,13 +41,13 @@ export const convertUrlProtocol = (url) => {
 // 其他全域常數
 export const APP_CONFIG = {
   HEADER_HEIGHT: 72,
-  REACT_APP_TITLE: process.env.REACT_APP_TITLE || "電影小幫手",
-  PUBLIC_URL: process.env.PUBLIC_URL,
-  API_BASE_URL: process.env.REACT_APP_API_BASE_URL,
-  TMDB_IMG_URL: process.env.REACT_APP_TMDB_IMG_URL,
-  LINE_LOGIN_CHANNEL_ID: process.env.REACT_APP_LINE_LOGIN_CHANNEL_ID,
-  DEFAULT_LANGUAGE: process.env.REACT_APP_TMDB_MOVIE_LANGUAGE,
-  SSL_ENABLED: process.env.REACT_APP_SSL_ENABLED === "true",
+  REACT_APP_TITLE: process.env.NEXT_PUBLIC_TITLE || "電影小幫手",
+  PUBLIC_URL: process.env.NEXT_PUBLIC_URL || "",
+  API_BASE_URL: normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_BASE_URL),
+  TMDB_IMG_URL: process.env.NEXT_PUBLIC_TMDB_IMG_URL,
+  LINE_LOGIN_CHANNEL_ID: process.env.NEXT_PUBLIC_LINE_LOGIN_CHANNEL_ID,
+  DEFAULT_LANGUAGE: process.env.NEXT_PUBLIC_TMDB_MOVIE_LANGUAGE,
+  SSL_ENABLED: process.env.NEXT_PUBLIC_SSL_ENABLED === "true",
   PROTOCOL: getProtocol(),
 };
 

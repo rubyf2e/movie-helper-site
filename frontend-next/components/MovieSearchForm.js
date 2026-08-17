@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect } from "react";
 import { MovieIcon } from "./Icons";
 import TMDBMovieCard from "./TMDBMovieCard";
@@ -89,13 +90,13 @@ const MovieSearchForm = ({
             message,
             result.isFallback
               ? NOTIFICATION_TYPES.WARNING
-              : NOTIFICATION_TYPES.SUCCESS
+              : NOTIFICATION_TYPES.SUCCESS,
           );
         }
       } else {
         showMessage(
           result.error || "推薦失敗，請稍後再試",
-          NOTIFICATION_TYPES.ERROR
+          NOTIFICATION_TYPES.ERROR,
         );
       }
     } catch (error) {
@@ -128,18 +129,18 @@ const MovieSearchForm = ({
         // 使用 AI 服務儲存電影
         const formattedMovie = aiMovieService.formatMovieForStorage(
           movie,
-          analysisResult
+          analysisResult,
         );
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(formattedMovie));
 
         showMessage(
           `已新增「${movie.title}」到清單並發送到 LINE`,
-          NOTIFICATION_TYPES.SUCCESS
+          NOTIFICATION_TYPES.SUCCESS,
         );
       } catch (error) {
         showMessage(
           `已新增「${movie.title}」到清單`,
-          NOTIFICATION_TYPES.SUCCESS
+          NOTIFICATION_TYPES.SUCCESS,
         );
       }
     }
@@ -253,7 +254,7 @@ const MovieSearchForm = ({
               setUser(user);
               showMessage(
                 `歡迎，${user.displayName}！`,
-                NOTIFICATION_TYPES.SUCCESS
+                NOTIFICATION_TYPES.SUCCESS,
               );
             } else {
               showMessage("已登出 LINE 帳號", NOTIFICATION_TYPES.SUCCESS);
@@ -262,7 +263,7 @@ const MovieSearchForm = ({
           onLoginError={(error) => {
             showMessage(
               `LINE 登入失敗：${error.message}`,
-              NOTIFICATION_TYPES.ERROR
+              NOTIFICATION_TYPES.ERROR,
             );
           }}
           className="movie-search-form__line-login-btn"

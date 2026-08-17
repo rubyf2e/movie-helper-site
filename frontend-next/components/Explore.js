@@ -1,4 +1,8 @@
+"use client";
 import React, { useState } from "react";
+import { APP_CONFIG } from "../services/constants";
+
+const PUBLIC_URL = APP_CONFIG.PUBLIC_URL;
 
 function Explore() {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -31,9 +35,7 @@ function Explore() {
         </div>
         <div className="explore-robot">
           <img
-            src={`${
-              process.env.PUBLIC_URL || ""
-            }/images/ai_robot_chair_png_optimized.png`}
+            src={`${PUBLIC_URL}/images/ai_robot_chair_png_optimized.png`}
             alt="AI 機器人客服助手"
             className={`robot-image ${imageLoaded ? "loaded" : ""}`}
             onLoad={() => setImageLoaded(true)}

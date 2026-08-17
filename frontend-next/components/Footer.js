@@ -3,7 +3,7 @@ import { MovieIcon } from "./Icons";
 
 function Footer() {
   // 從環境變數獲取應用標題
-  const appTitle = process.env.REACT_APP_TITLE || "電影小幫手";
+  const appTitle = process.env.NEXT_PUBLIC_TITLE || "電影小幫手";
 
   return (
     <footer>
