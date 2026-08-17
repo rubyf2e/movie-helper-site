@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { APP_CONFIG } from "../services/constants";
+import { APP_CONFIG } from "../utils/constants";
 import { MovieIcon, HamburgerIcon } from "./Icons";
 
 const pages = [

@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { APP_CONFIG } from "../services/constants";
+import { APP_CONFIG } from "../utils/constants";
 
 const PUBLIC_URL = APP_CONFIG.PUBLIC_URL;
 
